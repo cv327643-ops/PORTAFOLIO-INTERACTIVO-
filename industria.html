@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!--
+  Neomech 3D — página para industria (/industria).
+  Página aparte del landing principal, pensada para enviarla a empresas.
+  Las fotos están en assets/industria/ (archivos, no base64) para que cargue rápido.
+  La política de seguridad (CSP) es la misma del index.html y del Caddyfile.
+  El formulario crea el lead en el ERP con fuente "Landing industria".
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src https://docs.google.com; connect-src 'self' https://docs.google.com https://neomech-erp-production.up.railway.app; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests">
+<title>Repuestos para maquinaria industrial en Medellín — Neomech 3D</title>
+<link rel="canonical" href="https://portafolio-interactivo-production.up.railway.app/industria">
+<meta name="description" content="Fabricamos en Medellín repuestos para maquinaria industrial con ingeniería inversa: partimos de la pieza rota, analizamos la falla, elegimos el material y lo probamos en tu máquina.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07090A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090A'/%3E%3Crect x='4' y='8' width='3' height='16' fill='%234b5a5e'/%3E%3Crect x='9' y='6' width='3' height='20' fill='%237fbfd1'/%3E%3Crect x='14' y='4' width='3' height='24' fill='%231AA8CC'/%3E%3Crect x='19' y='6' width='3' height='20' fill='%236FE3F5'/%3E%3Crect x='24' y='8' width='3' height='16' fill='%23e7f7fa'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Repuestos para maquinaria industrial, fabricados en Medellín">
+<meta property="og:description" content="Ingeniería inversa y fabricación de repuestos bajo demanda. Caso real: garra de una clasificadora de 54.000 huevos por hora.">
+<meta property="og:image" content="https://portafolio-interactivo-production.up.railway.app/assets/industria/garra-neomech.jpg">
+<meta property="og:locale" content="es_CO">
+<style>
+  :root{
+    --bg:#07090A; --panel:#0F1416; --panel2:#12191C; --line:#1E2A2E;
+    --accent:#1AA8CC; --accent-light:#6FE3F5; --text:#F2F6F7; --muted:#9FB0B5;
+    --whatsapp:#25D366; --whatsapp-dark:#1CAE54; --warn:#E8A33A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent-light);font-weight:700;margin-bottom:14px;}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.5px;margin-bottom:20px;}
+  h1 em{font-style:normal;color:var(--accent-light);}
+  h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:800;margin-bottom:14px;}
+  h3{font-size:18px;line-height:1.3;margin-bottom:8px;}
+  p{color:var(--muted);}
+  .lead{font-size:18px;max-width:640px;}
+  .bars{display:inline-flex;gap:3px;vertical-align:middle;margin-right:10px;}
+  .bars span{width:5px;height:22px;border-radius:2px;}
+  .bars span:nth-child(1){background:#4b5a5e;} .bars span:nth-child(2){background:#7fbfd1;} .bars span:nth-child(3){background:var(--accent);}
+  .bars span:nth-child(4){background:var(--accent-light);} .bars span:nth-child(5){background:#e7f7fa;}
+
+  /* Encabezado */
+  header{position:sticky;top:0;z-index:20;background:rgba(7,9,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  header .container{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px;}
+  .logo svg{height:20px;width:auto;display:block;}
+  .logo .negro{fill:var(--text);} .logo .azul{fill:#00aad1;}
+  nav{display:flex;gap:22px;font-size:14px;}
+  nav a{text-decoration:none;color:var(--muted);} nav a:hover{color:var(--text);}
+  @media(max-width:760px){nav{display:none;}}
+  header .btn{white-space:nowrap;}
+  @media(max-width:420px){.logo svg{height:15px;}header .btn-sm{padding:9px 12px;font-size:13px;}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;border:none;text-decoration:none;font-family:inherit;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent);color:#04141a;}
+  .btn-whatsapp{background:var(--whatsapp);color:#04140a;}
+  .btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--line);}
+  .btn-sm{padding:10px 16px;font-size:14px;}
+
+  /* Portada */
+  .hero{padding:72px 0 56px;background:radial-gradient(1200px 500px at 80% -10%,rgba(26,168,204,.14),transparent 60%);}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;}
+  .hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 22px;}
+  .sectores{display:flex;flex-wrap:wrap;gap:8px;}
+  .sectores span{font-size:12.5px;font-weight:700;color:var(--accent-light);border:1px solid rgba(26,168,204,.35);background:rgba(26,168,204,.08);border-radius:20px;padding:6px 12px;}
+  .hero-foto{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel);}
+  .hero-foto img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;}
+  .hero-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:13px;color:var(--text);background:linear-gradient(transparent,rgba(7,9,10,.92));}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;}.hero-foto{max-width:360px;}}
+
+  .section{padding:72px 0;}
+  .section-alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .section-head{max-width:720px;margin-bottom:36px;}
+
+  /* Caso */
+  .caso-datos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px;}
+  .dato{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .dato b{display:block;font-size:26px;line-height:1.15;color:var(--accent-light);margin-bottom:6px;}
+  .dato span{font-size:13.5px;color:var(--muted);}
+  @media(max-width:860px){.caso-datos{grid-template-columns:1fr 1fr;}}
+  .caso-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px;}
+  .caso-fotos figure{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .caso-fotos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;}
+  .caso-fotos img.cad{object-fit:contain;background:#fff;padding:18px;}
+  .caso-fotos figcaption{padding:12px 14px;font-size:13.5px;color:var(--muted);}
+  .caso-fotos figcaption b{color:var(--text);display:block;font-size:14.5px;}
+  @media(max-width:760px){.caso-fotos{grid-template-columns:1fr;max-width:420px;}}
+  .caso-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .caso-cols div{border-left:3px solid var(--accent);padding:4px 0 4px 16px;}
+  .caso-cols ul{list-style:none;color:var(--muted);font-size:15px;}
+  .caso-cols li{margin-bottom:8px;padding-left:14px;position:relative;}
+  .caso-cols li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .caso-cols .antes{border-color:var(--warn);} .caso-cols .antes li::before{background:var(--warn);}
+  @media(max-width:860px){.caso-cols{grid-template-columns:1fr;}}
+  .nota{font-size:13px;color:var(--muted);margin-top:22px;}
+
+  /* Proceso */
+  .pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:paso;}
+  .paso{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px 18px;}
+  .paso .num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#04141a;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .paso p{font-size:14.5px;}
+  @media(max-width:960px){.pasos{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.pasos{grid-template-columns:1fr;}}
+  .tienes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;}
+  .tienes div{border:1px dashed rgba(26,168,204,.45);border-radius:12px;padding:16px 18px;}
+  .tienes b{color:var(--text);display:block;margin-bottom:4px;}
+  .tienes span{font-size:14px;color:var(--muted);}
+  @media(max-width:760px){.tienes{grid-template-columns:1fr;}}
+
+  /* Otros trabajos */
+  .trabajos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .trabajos figure{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .trabajos img{width:100%;height:300px;object-fit:cover;}
+  .trabajos figcaption{padding:14px 16px;font-size:14px;color:var(--muted);}
+  .trabajos figcaption b{color:var(--text);display:block;font-size:15px;margin-bottom:2px;}
+  @media(max-width:760px){.trabajos{grid-template-columns:1fr;}}
+
+  /* Formulario */
+  .contacto-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;}
+  @media(max-width:860px){.contacto-grid{grid-template-columns:1fr;}}
+  .contacto-lista{list-style:none;margin-top:20px;}
+  .contacto-lista li{margin-bottom:10px;color:var(--muted);}
+  .contacto-lista a{color:var(--accent-light);}
+  form{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:24px;}
+  .campo{margin-bottom:14px;}
+  .campo label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;}
+  .campo input,.campo textarea{width:100%;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;font-family:inherit;}
+  .campo textarea{min-height:110px;resize:vertical;}
+  .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--accent);}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:520px){.fila{grid-template-columns:1fr;}}
+  .acepto{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:4px 0 18px;}
+  .acepto input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;}
+  .form-msg{font-size:14px;margin-top:12px;min-height:20px;}
+  .form-msg.error{color:#ff8a80;}
+  .gracias{text-align:center;padding:10px 0;}
+  .gracias h3{font-size:22px;margin-bottom:8px;}
+  .gracias .btn{margin-top:16px;}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13.5px;color:var(--muted);}
+  footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer a{color:var(--accent-light);}
+  @media (prefers-reduced-motion: reduce){.btn{transition:none;} html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="/" class="logo" aria-label="Neomech 3D - Página principal">
+      <svg viewBox="0 0 1498.25 142.82" role="img" aria-label="Neomech 3D"><path class="azul" d="M473.24,58.96l-9.39-2.25c-1.44-5.68-3.69-11.04-6.63-15.96l5.05-8.24c1.25-2.04.94-4.69-.75-6.38l-10.45-10.45c-1.71-1.71-4.34-2.02-6.4-.77l-8.22,5.07c-4.92-2.94-10.29-5.19-15.98-6.63l-2.25-9.39c-.56-2.34-2.65-3.98-5.05-3.98h-14.77c-2.4,0-4.49,1.63-5.05,3.98l-2.25,9.39c-5.68,1.44-11.06,3.69-15.98,6.63l-8.22-5.07c-2.05-1.25-4.69-.94-6.4.77l-10.45,10.45c-1.69,1.69-2,4.34-.75,6.38l5.05,8.24c-2.94,4.92-5.19,10.27-6.63,15.96l-9.39,2.25c-2.32.58-3.98,2.65-3.98,5.05v14.79c0,2.4,1.65,4.47,3.98,5.03l9.39,2.25c1.44,5.7,3.69,11.06,6.63,15.98l-5.05,8.24c-1.25,2.04-.94,4.69.75,6.38l10.45,10.45c1.71,1.71,4.34,2.02,6.4.75l8.22-5.05c4.92,2.94,10.29,5.19,15.98,6.63l2.25,9.39c.56,2.34,2.65,3.98,5.05,3.98h14.77c2.4,0,4.49-1.63,5.05-3.98l2.25-9.39c5.68-1.44,11.06-3.69,15.98-6.63l8.22,5.05c2.05,1.27,4.69.96,6.4-.75l10.45-10.45c1.69-1.69,2-4.34.75-6.38l-5.05-8.24c2.94-4.92,5.19-10.27,6.63-15.98l9.39-2.25c2.32-.56,3.98-2.63,3.98-5.03v-14.79c0-2.4-1.65-4.47-3.98-5.05ZM405.81,106.2c-19.22,0-34.8-15.59-34.8-34.8s15.58-34.8,34.8-34.8,34.78,15.58,34.78,34.8-15.58,34.8-34.78,34.8Z"/><g class="negro"><polygon points="104.84 142.82 24.86 24.16 24.86 142.82 0 142.82 0 0 37.52 0 118.93 122.71 118.93 0 143.59 0 143.59 142.82 104.84 142.82"/><polygon points="182.28 142.82 182.28 0 305.68 0 305.68 21.84 209.94 21.84 209.94 62.29 305.28 62.29 305.28 80.53 209.94 80.53 209.94 120.98 306.08 120.98 306.08 142.82 182.28 142.82"/><polygon points="691.04 0 691.04 142.81 666.78 142.81 666.78 15.47 616.93 142.81 586.41 142.81 548.06 44.1 536.94 15.47 536.94 142.81 512.68 142.81 512.68 0 555.13 0 601.58 120.25 649.34 0 691.04 0"/><polygon points="729.74 142.82 729.74 0 853.14 0 853.14 21.84 757.39 21.84 757.39 62.29 852.74 62.29 852.74 80.53 757.39 80.53 757.39 120.98 853.54 120.98 853.54 142.82 729.74 142.82"/><path d="M942.44,142.82c-39.98,0-59-10.67-59-71.3S902.47,0,942.44,0h62.4v22.47h-62.2c-27.02,0-32.15,17.24-32.15,49.05s5.12,48.83,32.15,48.83h62.2v22.47h-62.4Z"/><polygon points="1147.88 142.82 1147.88 82.64 1066.6 82.64 1066.6 142.82 1038.94 142.82 1038.94 0 1066.6 0 1066.6 60.17 1147.88 60.17 1147.88 0 1175.54 0 1175.54 142.82 1147.88 142.82"/></g><path class="azul" d="M1206.16,142.82v-22.05h77.59c18.97,0,22.95-11.86,22.95-21.81,0-7.99-2.9-21.39-22.35-21.39h-77.39v-15.5h76.59c18.14,0,21.95-10.94,21.95-20.12,0-7.83-2.9-20.96-22.35-20.96h-76.59V0h74.39C1315.64,0,1329.16,10.34,1329.16,36.89c0,13.06-3.4,22.07-10.39,27.56l-6.54,5.14,7.11,4.32c5.42,3.29,12.62,9.94,12.62,29.7,0,28.58-13.82,39.21-51.01,39.21h-74.79Z"/><path class="azul" d="M1440.18,0h-78.51v142.81h78.51c39.35,0,58.08-10.66,58.08-71.31S1479.53,0,1440.18,0ZM1439.99,120.35h-51.1V22.48h51.1c26.6,0,31.65,17.23,31.65,49.03s-5.05,48.84-31.65,48.84Z"/></svg>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#caso">Caso real</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#trabajos">Otros trabajos</a>
+      <a href="/">Página principal</a>
+    </nav>
+    <a href="#contacto" class="btn btn-primary btn-sm">Cotizar un repuesto</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ PORTADA ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="eyebrow">Neomech 3D · Industria</span>
+      <h1>Repuestos para maquinaria industrial, <em>fabricados en Medellín</em> con ingeniería inversa</h1>
+      <p class="lead">Si una pieza se rompe y el repuesto es importado, tarda meses o ya no se consigue, la medimos, entendemos por qué falla y la fabricamos aquí. No necesitas planos: basta con la pieza.</p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-primary">Cuéntanos qué pieza necesitas</a>
+        <a href="#caso" class="btn btn-outline">Ver un caso real</a>
+      </div>
+      <div class="sectores" aria-label="Sectores"><span>Avícola</span><span>Alimentos</span><span>Plásticos</span><span>Empaques</span><span>Agro</span></div>
+    </div>
+    <figure class="hero-foto">
+      <img src="assets/industria/garra-neomech.jpg" alt="Garra de clasificadora de huevos fabricada por Neomech 3D en PETG azul" width="800" height="1067" fetchpriority="high">
+      <figcaption>Garra para una clasificadora de 54.000 huevos por hora, fabricada en Medellín.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CASO REAL ============ -->
+<section class="section section-alt" id="caso">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Caso real · Sector avícola · Norte de Santander</span>
+      <h2>La garra que se rompía y había que traer de Brasil</h2>
+      <p class="lead">Una planta avícola con una clasificadora de 54.000 huevos por hora tenía un problema repetido: las garras inferiores se fracturaban, y cada repuesto llegaba importado desde Brasil.</p>
+    </div>
+
+    <div class="caso-datos">
+      <div class="dato"><b>54.000</b><span>huevos por hora clasifica la máquina</span></div>
+      <div class="dato"><b>100</b><span>garras fabricadas en PETG</span></div>
+      <div class="dato"><b>15 días</b><span>de prueba de la primera pieza en la máquina</span></div>
+      <div class="dato"><b>~40 %</b><span>menos que el repuesto importado</span></div>
+    </div>
+
+    <div class="caso-fotos">
+      <figure><img src="assets/industria/garra-original.jpg" alt="Garra original importada con una fisura junto al agujero roscado" width="800" height="1067" loading="lazy"><figcaption><b>1. La pieza original</b>Se fisuraba siempre por el mismo lado, junto a la rosca.</figcaption></figure>
+      <figure><img class="cad" src="assets/industria/garra-cad.jpg" alt="Modelo 3D de la garra reconstruido en CAD" width="800" height="710" loading="lazy"><figcaption><b>2. El modelo 3D</b>Medida con pie de rey, con las mismas cotas de montaje y la misma rosca.</figcaption></figure>
+      <figure><img src="assets/industria/garra-neomech.jpg" alt="Garra nueva impresa en PETG azul por Neomech 3D" width="800" height="1067" loading="lazy"><figcaption><b>3. La pieza de Neomech</b>Reforzada en los puntos que fallaban, sin cambiar cómo se monta.</figcaption></figure>
+    </div>
+
+    <div class="caso-cols">
+      <div class="antes"><h3>Antes</h3><ul>
+        <li>Las garras se fracturaban seguido, por el mismo lado.</li>
+        <li>El repuesto se importaba desde Brasil: había que esperar meses.</li>
+        <li>Tocaba tener inventario guardado para no parar la línea.</li>
+      </ul></div>
+      <div><h3>Qué hicimos</h3><ul>
+        <li>Medimos la pieza original y la reconstruimos en CAD.</li>
+        <li>Reforzamos los puntos débiles, sin tocar las medidas de montaje.</li>
+        <li>Probamos la primera garra 15 días en la máquina antes de producir.</li>
+      </ul></div>
+      <div><h3>Hoy</h3><ul>
+        <li>Las garras ya están instaladas en gran parte de la producción.</li>
+        <li>Cuestan alrededor de 40 % menos que las importadas.</li>
+        <li>El modelo queda guardado: la próxima tanda se fabrica en Medellín, bajo demanda.</li>
+      </ul></div>
+    </div>
+    <p class="nota">Publicado con autorización del cliente, sin su nombre.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="section" id="proceso">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Cómo trabajamos con industria</span>
+      <h2>Empezamos por la pieza, no por un archivo</h2>
+      <p class="lead">En mantenimiento casi nunca hay plano. Por eso el proceso arranca con lo que tienes en la mano.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><h3>Nos envías la pieza</h3><p>O fotos con medidas. Si está rota, también sirve.</p></div>
+      <div class="paso"><div class="num">2</div><h3>Analizamos la falla</h3><p>Vemos por dónde se rompe y por qué, para no repetir el problema.</p></div>
+      <div class="paso"><div class="num">3</div><h3>Elegimos el material</h3><p>Según el esfuerzo, la temperatura y el entorno de trabajo de la pieza.</p></div>
+      <div class="paso"><div class="num">4</div><h3>Probamos</h3><p>Una primera pieza se instala y se prueba en tu máquina antes de producir.</p></div>
+      <div class="paso"><div class="num">5</div><h3>Producimos</h3><p>La cantidad que necesites. El modelo queda guardado para la próxima vez.</p></div>
+    </div>
+    <div class="tienes">
+      <div><b>¿Tienes la pieza rota?</b><span>Es suficiente. La medimos y la reconstruimos.</span></div>
+      <div><b>¿Tienes un plano o un archivo?</b><span>Mejor aún: STEP, STL, OBJ o un plano en PDF.</span></div>
+      <div><b>¿Solo tienes fotos?</b><span>Mándalas con una regla o un metro al lado y lo revisamos.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OTROS TRABAJOS ============ -->
+<section class="section section-alt" id="trabajos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Otros trabajos técnicos</span>
+      <h2>Piezas funcionales, no decorativas</h2>
+    </div>
+    <div class="trabajos">
+      <figure><img src="assets/industria/tapa-jetta.jpg" alt="Tapa de Volkswagen Jetta GLI hecha por ingeniería inversa en PA6-CF20" width="700" height="1233" loading="lazy"><figcaption><b>Ingeniería inversa de una pieza descontinuada</b>Tapa de Volkswagen Jetta GLI en PA6-CF20, nailon reforzado con fibra de carbono.</figcaption></figure>
+      <figure><img src="assets/industria/ebike.jpg" alt="Carcasa de batería para bicicleta eléctrica" width="700" height="933" loading="lazy"><figcaption><b>Carcasa para batería de bicicleta eléctrica</b>Pieza funcional que protege componentes reales, en un material estable hasta 80 °C.</figcaption></figure>
+      <figure><img src="assets/industria/carcasa-gps.jpg" alt="Carcasa a medida para dispositivo GPS con sticker de identificación" width="700" height="1243" loading="lazy"><figcaption><b>Carcasa a medida para GPS</b>El equipo queda fijo por dentro, con un ID por unidad para su trazabilidad.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="section" id="contacto">
+  <div class="container contacto-grid">
+    <div>
+      <span class="eyebrow">Cotiza tu repuesto</span>
+      <h2>Cuéntanos qué pieza te está parando la máquina</h2>
+      <p class="lead">Te respondemos en menos de 24 horas hábiles con los siguientes pasos. Si tienes fotos de la pieza, las puedes enviar después por WhatsApp.</p>
+      <ul class="contacto-lista">
+        <li>WhatsApp: <a href="https://wa.me/573008455611" target="_blank" rel="noopener noreferrer">300 845 5611</a></li>
+        <li>Teléfono: 311 367 2929</li>
+        <li>Correo: <a href="mailto:Neomech3d@gmail.com">Neomech3d@gmail.com</a></li>
+        <li>Taller propio en Medellín, Colombia</li>
+      </ul>
+    </div>
+    <form id="formIndustria" novalidate>
+      <div id="formCampos">
+        <div class="fila">
+          <div class="campo"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" autocomplete="name" maxlength="120" required></div>
+          <div class="campo"><label for="fEmpresa">Empresa</label><input id="fEmpresa" name="empresa" autocomplete="organization" maxlength="120"></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="fCelular">Celular o WhatsApp</label><input id="fCelular" name="celular" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></div>
+          <div class="campo"><label for="fCorreo">Correo</label><input id="fCorreo" name="correo" type="email" autocomplete="email" maxlength="120" required></div>
+        </div>
+        <div class="campo"><label for="fPieza">Cuéntanos de la pieza que quieres desarrollar</label><textarea id="fPieza" name="necesidad" maxlength="600" placeholder="Qué pieza es, en qué máquina va, qué le pasa y cuántas necesitas"></textarea></div>
+        <label class="acepto"><input type="checkbox" id="fAcepto" required><span>Autorizo a Neomech 3D a usar estos datos solo para responder esta solicitud (Ley 1581 de 2012).</span></label>
+        <button type="submit" class="btn btn-primary" id="fEnviar" style="width:100%">Enviar solicitud</button>
+        <p class="form-msg" id="fMsg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="gracias" id="formGracias" hidden>
+        <h3>¡Recibido!</h3>
+        <p>Te escribimos en menos de 24 horas hábiles. Si quieres adelantar, mándanos fotos de la pieza por WhatsApp.</p>
+        <a class="btn btn-whatsapp" id="fWhatsapp" href="https://wa.me/573008455611" target="_blank" rel="noopener noreferrer">Enviar fotos por WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© Neomech 3D · Medellín, Colombia · La ingeniería detrás de cada capa</span>
+    <a href="/">Ver todo el portafolio →</a>
+  </div>
+</footer>
+
+<script>
+  // El lead llega al ERP (sección Leads) con fuente "Landing industria".
+  const LEAD_API_URL = 'https://neomech-erp-production.up.railway.app/api/public/lead-landing';
+  const WHATSAPP_NUMBER = '573008455611';
+
+  (function(){
+    const form = document.getElementById('formIndustria');
+    const msg = document.getElementById('fMsg');
+    const boton = document.getElementById('fEnviar');
+    const val = id => document.getElementById(id).value.trim();
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      msg.className = 'form-msg'; msg.textContent = '';
+      const nombre = val('fNombre'), celular = val('fCelular'), empresa = val('fEmpresa'), correo = val('fCorreo'), necesidad = val('fPieza');
+      if (nombre.length < 2) { msg.className = 'form-msg error'; msg.textContent = 'Escribe tu nombre.'; return; }
+      if (celular.replace(/\D/g, '').length < 7) { msg.className = 'form-msg error'; msg.textContent = 'Escribe un celular válido.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { msg.className = 'form-msg error'; msg.textContent = 'Escribe un correo válido (ej: nombre@empresa.com).'; return; }
+      if (!document.getElementById('fAcepto').checked) { msg.className = 'form-msg error'; msg.textContent = 'Marca la autorización para poder responderte.'; return; }
+      boton.disabled = true; boton.textContent = 'Enviando…';
+      try {
+        const r = await fetch(LEAD_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, celular, correo, empresa, necesidad, origen: 'industria' })
+        });
+        if (!r.ok) throw new Error(r.status === 429 ? 'Recibimos varios envíos seguidos. Escríbenos por WhatsApp.' : 'No se pudo enviar.');
+        const texto = `Hola Neomech, soy ${nombre}${empresa ? ' de ' + empresa : ''}. Les envié una solicitud por la página de industria${necesidad ? ': ' + necesidad : ''}. Les mando fotos de la pieza.`;
+        document.getElementById('fWhatsapp').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto.slice(0, 900))}`;
+        document.getElementById('formCampos').hidden = true;
+        document.getElementById('formGracias').hidden = false;
+      } catch (err) {
+        msg.className = 'form-msg error';
+        msg.innerHTML = (err.message || 'No se pudo enviar.') + ' También puedes escribirnos a <a href="https://wa.me/' + WHATSAPP_NUMBER + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+        boton.disabled = false; boton.textContent = 'Enviar solicitud';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
